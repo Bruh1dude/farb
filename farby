@@ -1,0 +1,30 @@
+from PIL import Image
+
+pic1 = Image.open('images.jpg')
+pic2 = Image.open('images.jpg')
+pic3 = Image.open('images.jpg')
+pixels1 = pic1.load()
+pixels2 = pic2.load()
+pixels3 = pic3.load()
+
+for x in range(pic1.size[0]):
+    for y in range(pic1.size[1]):
+        temp = pixels1[x,y]
+        change = sum(temp)//3
+        pixels1[x,y] = (255,change,change)              #R
+        
+for x in range(pic2.size[0]):
+    for y in range(pic2.size[1]):
+        temp = pixels2[x,y]
+        change = sum(temp)//3
+        pixels2[x,y] = (change,255,change)              #G
+
+for x in range(pic3.size[0]):
+    for y in range(pic3.size[1]):
+        temp = pixels3[x,y]
+        change = sum(temp)//3
+        pixels3[x,y] = (change,change,255)              #B
+
+pic1.show()#R
+pic2.show()#G
+pic3.show()#B
